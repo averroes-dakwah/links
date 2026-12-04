@@ -320,11 +320,13 @@ const out = document.getElementById('out'); out.width = W; out.height = H;
 const o = out.getContext('2d'); o.drawImage(L.paper, 0, 0);
 o.globalCompositeOperation = 'multiply'; ['back', 'front', 'top'].forEach((k) => o.drawImage(L[k], 0, 0));
 o.globalCompositeOperation = 'source-over';
+const pt = mk(), pg2 = pt.getContext('2d'); pg2.drawImage(L.paper, 0, 0); pg2.globalCompositeOperation = 'multiply'; pg2.drawImage(L.top, 0, 0);
 const base = mk(), bg2 = base.getContext('2d'); bg2.drawImage(L.paper, 0, 0); bg2.globalCompositeOperation = 'multiply'; bg2.drawImage(L.back, 0, 0);
 window.LAYERS = () => ({
   base: base.toDataURL('image/jpeg', 0.78),
   front: L.front.toDataURL('image/webp', 0.72),
   top: L.top.toDataURL('image/webp', 0.72),
+  pt: pt.toDataURL('image/png'),
   flat: out.toDataURL('image/jpeg', 0.85),
 });
 window.READY = true;

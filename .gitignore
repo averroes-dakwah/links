@@ -6,3 +6,7 @@ tools/shot-*.png
 tools/bg/flat-*.jpg
 tools/bg/crop-*.png
 og.png
+bg/*-base.jpg
+bg/*-front.webp
+bg/*-top.webp
+tools/bg/pt-*.png

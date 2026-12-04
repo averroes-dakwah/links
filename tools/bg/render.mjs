@@ -16,6 +16,7 @@ for (const k of sizes) {
   const L = await pg.evaluate('window.LAYERS()');
   const save = (url, file) => fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
   if (k !== 'og') for (const n of ['base', 'front', 'top']) save(L[n], new URL(`bg/${k}-${n}.${n === 'base' ? 'jpg' : 'webp'}`, site));
+  if (k !== 'og') save(L.pt, new URL(`pt-${k}.png`, here));
   save(L.flat, new URL(`flat-${k}.jpg`, here));
   console.log(k, w, h, (Date.now() - t0) + 'ms');
   await pg.close();
