@@ -1,0 +1,331 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#888}canvas{display:block;max-width:100%}</style></head>
+<body><canvas id="out"></canvas>
+<script>
+/* Córdoba in coloured pencil on old paper.
+   ?w=&h=  output size. Layers: paper (opaque), back (sky, hills, Mezquita, tower, palms),
+   front (bridge, river, bank), top (Mezquita arcade frieze). Pencil layers are transparent
+   and meant to be multiplied on the paper. window.LAYERS() returns data URLs. */
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 900, H = +q.get('h') || 1950, LAND = W > H * 1.05;
+const U = LAND ? H / 1250 : W / 900, PI = Math.PI;
+function mul(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R = mul(11);
+const rr = (a, b) => a + (b - a) * R();
+const mk = (w = W, h = H) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+const SEPIA = '#4e3220', UMBER = '#7a5236', TERRA = '#b0432c', OCHRE = '#c8933f', SAND = '#d9b77a',
+      OLIVE = '#7b8744', GREEN = '#557535', SKY = '#7ea3bf', WATER = '#4f8597', SLATE = '#56606a', LILAC = '#9a8aa6';
+
+/* ---------- paper grain used for pencil tooth ---------- */
+const GR = mk(256, 256);
+{ const g = GR.getContext('2d'), d = g.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const v = R(); d.data[i] = d.data[i+1] = d.data[i+2] = 0; d.data[i+3] = v < 0.5 ? 0 : (v - 0.5) / 0.5 * 255; }
+  g.putImageData(d, 0, 0); }
+function tooth(g, amt) { g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = amt; g.fillStyle = g.createPattern(GR, 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
+function fade(g, y0, y1, up) { // erase towards y1 (up=true: erase above)
+  g.save(); g.globalCompositeOperation = 'destination-out';
+  const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+  g.fillStyle = gr; if (up) g.fillRect(0, 0, W, y0); else g.fillRect(0, y0, W, H - y0);
+  g.restore(); }
+
+/* ---------- pencil primitives ---------- */
+function dens(pts, step) { const o = []; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i+1], n = Math.max(1, Math.ceil(Math.hypot(b[0]-a[0], b[1]-a[1]) / step)); for (let k = 0; k < n; k++) o.push([a[0] + (b[0]-a[0]) * k / n, a[1] + (b[1]-a[1]) * k / n]); } o.push(pts[pts.length-1]); return o; }
+function line(g, pts, o = {}) {
+  const c = o.c || SEPIA, w = (o.w || 1.5) * U, a = o.a ?? 0.85, n = o.n || 2, j = (o.j ?? 1) * U;
+  const P = dens(pts, 5 * U);
+  g.save(); g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let p = 0; p < n; p++) {
+    let ox = rr(-j, j), oy = rr(-j, j), vx = 0, vy = 0;
+    g.lineWidth = w * rr(0.6, 1.15); g.globalAlpha = a * rr(0.45, 0.85); g.beginPath();
+    P.forEach((t, i) => { vx = (vx + rr(-.3, .3) * j) * 0.85; vy = (vy + rr(-.3, .3) * j) * 0.85; const x = t[0] + ox + vx, y = t[1] + oy + vy; i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    if (o.close) g.closePath();
+    g.stroke();
+  }
+  g.restore();
+}
+const P2 = (pts) => { const p = new Path2D(); pts.forEach((t, i) => i ? p.lineTo(t[0], t[1]) : p.moveTo(t[0], t[1])); p.closePath(); return p; };
+const box = (pts) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }); return [x0, y0, x1, y1]; };
+function hatch(g, pts, o = {}) {
+  const path = o.path || P2(pts), [x0, y0, x1, y1] = o.box || box(pts);
+  const c = o.c || SEPIA, ang = o.ang ?? -0.95, gap = (o.gap || 4) * U, w = (o.w || 1.25) * U, a = o.a ?? 0.5;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, L = Math.hypot(x1 - x0, y1 - y0) / 2 + 6 * U, ca = Math.cos(ang), sa = Math.sin(ang);
+  g.save(); g.clip(path); g.strokeStyle = c; g.lineCap = 'round';
+  for (let s = -L; s <= L; s += gap * rr(0.65, 1.35)) {
+    const px = cx - sa * s, py = cy + ca * s, l0 = L * rr(0.85, 1), b = rr(-2.5, 2.5) * U;
+    g.globalAlpha = a * rr(0.35, 1); g.lineWidth = w * rr(0.55, 1.2);
+    g.beginPath(); g.moveTo(px - ca * l0, py - sa * l0); g.quadraticCurveTo(px - sa * b, py + ca * b, px + ca * l0, py + sa * l0); g.stroke();
+  }
+  g.restore();
+}
+function fill(g, pts, c, o = {}) { // colour + cross hatch + outline
+  hatch(g, pts, { c, a: o.a ?? 0.5, gap: o.gap || 3.6, ang: o.ang ?? -0.95, path: o.path, box: o.box });
+  if (o.cross !== false) hatch(g, pts, { c, a: (o.a ?? 0.5) * 0.55, gap: (o.gap || 3.6) * 1.6, ang: (o.ang ?? -0.95) + 1.25, path: o.path, box: o.box });
+  if (o.line !== false) line(g, o.outline || [...pts, pts[0]], { c: o.lc || SEPIA, w: o.lw || 1.4, a: o.la ?? 0.8 });
+}
+const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+function arcPts(cx, cy, r, a0, a1, n = 40) { const o = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; o.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } return o; }
+const D = PI / 180;
+
+/* ---------- PAPER ---------- */
+function paper() {
+  const c = mk(), g = c.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, W * 0.3, H); bg.addColorStop(0, '#efe2c3'); bg.addColorStop(0.5, '#ead9b6'); bg.addColorStop(1, '#e2cda4');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { // blotches
+    const x = rr(0, W), y = rr(0, H), r = rr(60, 420) * U, gr = g.createRadialGradient(x, y, 0, x, y, r);
+    const dark = R() < 0.6; gr.addColorStop(0, dark ? `rgba(150,105,55,${rr(.03,.09)})` : `rgba(255,248,228,${rr(.05,.14)})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  for (let i = 0; i < 4; i++) { // water stains
+    const x = rr(0.1, 0.9) * W, y = rr(0.05, 0.95) * H, r = rr(50, 150) * U;
+    g.save(); g.translate(x, y); g.rotate(rr(0, PI)); g.scale(1, rr(0.6, 1));
+    g.fillStyle = 'rgba(160,115,60,.05)'; g.beginPath(); g.arc(0, 0, r, 0, PI * 2); g.fill();
+    g.strokeStyle = 'rgba(130,88,40,.09)'; g.lineWidth = rr(1.5, 3.5) * U; g.beginPath();
+    for (let k = 0; k <= 60; k++) { const a = k / 60 * PI * 2, rj = r * (1 + Math.sin(a * 3 + i) * 0.06 + rr(-.015, .015)); k ? g.lineTo(Math.cos(a) * rj, Math.sin(a) * rj) : g.moveTo(Math.cos(a) * rj, Math.sin(a) * rj); }
+    g.stroke(); g.restore();
+  }
+  for (let i = 0; i < 420 * (W * H) / (900 * 1950); i++) { // foxing
+    const x = rr(0, W), y = rr(0, H), r = rr(0.4, R() < 0.1 ? 4 : 1.8) * U;
+    g.fillStyle = `rgba(${rr(105,140)|0},${rr(65,90)|0},30,${rr(.08,.35)})`; g.beginPath(); g.arc(x, y, r, 0, PI * 2); g.fill();
+  }
+  g.lineCap = 'round';
+  for (let i = 0; i < 1400 * (W * H) / (900 * 1950); i++) { // fibres
+    const x = rr(0, W), y = rr(0, H), a = rr(0, PI), l = rr(4, 16) * U;
+    g.strokeStyle = R() < 0.5 ? 'rgba(110,80,45,.09)' : 'rgba(255,250,235,.25)'; g.lineWidth = rr(0.4, 1) * U;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + rr(-2, 2), y + Math.sin(a) * l * 0.5 + rr(-2, 2), x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  // folds
+  const folds = LAND ? [['v', W * 0.5]] : [['h', H * 0.5]];
+  folds.forEach(([k, p]) => {
+    for (let s = 0; s < 2; s++) {
+      g.strokeStyle = s ? 'rgba(255,252,240,.5)' : 'rgba(110,75,35,.16)'; g.lineWidth = (s ? 1.2 : 2.2) * U; g.beginPath();
+      for (let t = 0; t <= 1.001; t += 0.02) { const j = rr(-1.2, 1.2) * U, o = s ? 2 * U : 0; k === 'h' ? (t ? g.lineTo(t * W, p + j + o) : g.moveTo(0, p + o)) : (t ? g.lineTo(p + j + o, t * H) : g.moveTo(p + o, 0)); }
+      g.stroke();
+    }
+    const gr = k === 'h' ? g.createLinearGradient(0, p - 60 * U, 0, p + 60 * U) : g.createLinearGradient(p - 60 * U, 0, p + 60 * U, 0);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(120,80,40,.06)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  });
+  // burnt, darker edges
+  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.56);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.75, 'rgba(120,78,35,.18)'); vg.addColorStop(1, 'rgba(85,50,20,.5)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 900; i++) { // ragged edge stains
+    const side = i % 4, t = R(), d = Math.pow(R(), 2.2) * 26 * U;
+    const x = side === 0 ? t * W : side === 1 ? W - d : side === 2 ? t * W : d, y = side === 0 ? d : side === 1 ? t * H : side === 2 ? H - d : t * H;
+    const er = rr(4, 22) * U, eg = g.createRadialGradient(x, y, 0, x, y, er); eg.addColorStop(0, `rgba(95,58,25,${rr(.04,.12)})`); eg.addColorStop(1, 'rgba(95,58,25,0)');
+    g.fillStyle = eg; g.fillRect(x - er, y - er, er * 2, er * 2);
+  }
+  // grain
+  const d = g.getImageData(0, 0, W, H), r2 = mul(5);
+  for (let i = 0; i < d.data.length; i += 4) { const n = (r2() - 0.5) * 16; d.data[i] += n; d.data[i+1] += n; d.data[i+2] += n * 0.9; }
+  g.putImageData(d, 0, 0);
+  return c;
+}
+
+/* ---------- TOP: Mezquita arcade ---------- */
+function voussoirs(g, cx, cy, r, Rr, a0, a1, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const s = a0 + (a1 - a0) * i / n, e = a0 + (a1 - a0) * (i + 1) / n;
+    const pts = [...arcPts(cx, cy, r, s, e, 6), ...arcPts(cx, cy, Rr, e, s, 6)];
+    const red = i % 2 === 0;
+    fill(g, pts, red ? TERRA : SAND, { a: (red ? 0.62 : 0.5) * (o.k || 1), gap: red ? 3 : 3.6, ang: (s + e) / 2, lw: 1.1, la: 0.55 * (o.k || 1) });
+  }
+  line(g, arcPts(cx, cy, r, a0, a1, 50), { w: 1.7, a: 0.85 * (o.k || 1) });
+  line(g, arcPts(cx, cy, Rr, a0, a1, 50), { w: 1.7, a: 0.85 * (o.k || 1) });
+}
+function arcade(g, X0, X1, yI, bw, k) {
+  const colW = bw * 0.11, s = bw / 2 - colW / 2, r = s / Math.cos(20 * D), cy = yI - r * Math.sin(20 * D), Rr = r * 1.24;
+  const rU = bw / 2 - colW * 0.85, RU = rU * 1.28, yU = cy - r * 0.95, yB = yI + bw * 0.95;
+  const cols = []; for (let x = X0; x <= X1 + bw; x += bw) cols.push(x);
+  // piers between the two arch tiers
+  cols.forEach((x) => fill(g, rect(x - colW * 0.75, yU - RU * 0.2, colW * 1.5, yI - yU + RU * 0.2), SAND, { a: 0.45 * k, gap: 4, la: 0.6 * k }));
+  // upper semicircular arches
+  for (let i = 0; i < cols.length - 1; i++) voussoirs(g, (cols[i] + cols[i + 1]) / 2, yU, rU, RU, PI, 2 * PI, 14, { k });
+  // lower horseshoe arches
+  for (let i = 0; i < cols.length - 1; i++) voussoirs(g, (cols[i] + cols[i + 1]) / 2, cy, r, Rr, 160 * D, 380 * D, 17, { k });
+  // columns: capital, shaft (dark marble), base
+  cols.forEach((x) => {
+    fill(g, [[x - colW * 0.95, yI - colW * 0.15], [x + colW * 0.95, yI - colW * 0.15], [x + colW * 0.55, yI + colW * 0.7], [x - colW * 0.55, yI + colW * 0.7]], OCHRE, { a: 0.55 * k, la: 0.75 * k });
+    for (let j = 0; j < 3; j++) line(g, [[x - colW * (0.8 - j * 0.1), yI + colW * (0.05 + j * 0.2)], [x + colW * (0.8 - j * 0.1), yI + colW * (0.05 + j * 0.2)]], { w: 1, a: 0.5 * k });
+    const sh = rect(x - colW * 0.42, yI + colW * 0.7, colW * 0.84, yB - yI - colW * 0.7);
+    fill(g, sh, SLATE, { a: 0.5 * k, gap: 3.2, ang: -1.35, la: 0.7 * k });
+    hatch(g, rect(x + colW * 0.1, yI + colW * 0.7, colW * 0.32, yB - yI), { c: SEPIA, a: 0.35 * k, gap: 3, ang: -1.4 });
+    line(g, [[x - colW * 0.2, yI + colW], [x - colW * 0.2, yB]], { c: '#e9e1d0', w: 2, a: 0.35 * k }); // highlight
+  });
+  return { yU, RU, yB };
+}
+function frieze() {
+  const c = mk(), g = c.getContext('2d');
+  const bw = LAND ? 240 * U : W / 3.1, colW = bw * 0.11, r = (bw / 2 - colW / 2) / Math.cos(20 * D), RU = (bw / 2 - colW * 0.85) * 1.28;
+  const yI = 18 * U + r * Math.sin(20 * D) + 0.95 * r + RU;
+  const nL = Math.ceil(W / bw / 2) + 1, X0 = W / 2 - bw / 2 - nL * bw, X1 = W / 2 + bw / 2 + nL * bw;
+  // dark interior: warm umber depth
+  const deep = rect(-10, -10, W + 20, yI + bw * 1.1);
+  hatch(g, deep, { c: UMBER, a: 0.42, gap: 3.4, ang: -0.8 });
+  hatch(g, deep, { c: SEPIA, a: 0.3, gap: 5, ang: 0.6 });
+  // back row, smaller and fainter (forest of columns)
+  arcade(g, X0 - bw * 0.3, X1, yI - bw * 0.12, bw * 0.62, 0.45);
+  // front row
+  const f = arcade(g, X0, X1, yI, bw, 1);
+  // wooden ceiling band
+  fill(g, rect(-10, -10, W + 20, Math.max(8 * U, f.yU - f.RU - 6 * U)), UMBER, { a: 0.55, gap: 3, line: false });
+  fade(g, yI + bw * 0.15, yI + bw * (LAND ? 0.55 : 0.85), false);
+  tooth(g, 0.38);
+  return c;
+}
+
+function jamur(g, x, y, k = 1) {
+  line(g, [[x, y], [x, y - 58 * U * k]], { w: 2, a: 0.85 });
+  [[14, 7], [30, 5.8], [44, 4.6]].forEach(([dy, r]) => fill(g, arcPts(x, y - dy * U * k, r * U * k, 0, 2 * PI, 14), '#d9a520', { a: 0.75, gap: 1.8, lw: 1, cross: true }));
+}
+/* ---------- BACK: sky, hills, Mezquita-Catedral, bell tower, palms ---------- */
+function geo() {
+  const yW = LAND ? H * 0.8 : H * 0.865;      // water line
+  const yD = yW - 118 * U;                    // bridge deck top
+  return { yW, yD, base: yD + 6 * U };
+}
+function crenels(g, x0, x1, y, k = 1) {
+  for (let x = x0; x < x1 - 14 * U; x += 34 * U) {
+    const m = [[x, y], [x, y - 10 * U], [x + 5 * U, y - 10 * U], [x + 5 * U, y - 16 * U], [x + 17 * U, y - 16 * U], [x + 17 * U, y - 10 * U], [x + 22 * U, y - 10 * U], [x + 22 * U, y]];
+    fill(g, m, SAND, { a: 0.45 * k, gap: 3.4, lw: 1.1, la: 0.7 * k });
+  }
+}
+function tower(g, cx, base) {
+  const st = [[84, 230], [72, 118], [58, 96], [40, 52]]; let y = base;
+  st.forEach(([w, h], i) => {
+    w *= U; h *= U; const x = cx - w / 2, pts = rect(x, y - h, w, h);
+    fill(g, pts, i % 2 ? SAND : OCHRE, { a: 0.5, gap: 3.4 });
+    hatch(g, rect(cx + w * 0.18, y - h, w * 0.32, h), { c: UMBER, a: 0.38, gap: 3, ang: -1.2 }); // shaded side
+    line(g, [[x - 4 * U, y - h], [x + w + 4 * U, y - h]], { w: 2, a: 0.8 });
+    if (i === 0) { for (let k = 0; k < 3; k++) { const wy = y - h * (0.25 + k * 0.25); fill(g, [...arcPts(cx, wy - 10 * U, 7 * U, PI, 2 * PI, 8), [cx + 7 * U, wy + 8 * U], [cx - 7 * U, wy + 8 * U]], SEPIA, { a: 0.6, gap: 2.4, line: false }); } }
+    if (i === 1 || i === 2) { const n = i === 1 ? 2 : 1; for (let k = 0; k < n; k++) { const ax = n === 1 ? cx : cx + (k ? 1 : -1) * w * 0.22, aw = w * (n === 1 ? 0.24 : 0.16), ab = y - h * 0.15, at = y - h * 0.7; fill(g, [[ax - aw, ab], ...arcPts(ax, at, aw, PI, 2 * PI, 10), [ax + aw, ab]], SEPIA, { a: 0.62, gap: 2.4, lw: 1.1 }); } }
+    y -= h;
+  });
+  // small dome + finial (San Rafael)
+  fill(g, arcPts(cx, y, 20 * U, PI, 2 * PI, 14), OCHRE, { a: 0.55 });
+  jamur(g, cx, y - 20 * U);
+}
+function palm(g, x, base, h, lean) {
+  const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([x + Math.sin(t * 1.4) * lean * U, base - t * h * U]); }
+  for (let s = -1; s <= 1; s += 2) line(g, pts.map(([px, py], i) => [px + s * (6 - i * 0.25) * U, py]), { c: UMBER, w: 1.4, a: 0.75 });
+  for (let i = 1; i < 12; i++) { const [px, py] = pts[i]; line(g, [[px - (5 - i * 0.2) * U, py], [px + (5 - i * 0.2) * U, py - 4 * U]], { c: UMBER, w: 1, a: 0.6, n: 1 }); }
+  hatch(g, pts.flatMap(([px, py], i) => [[px - (6 - i * 0.25) * U, py]]).concat(pts.slice().reverse().map(([px, py], i) => [px + (3 + i * 0.25) * U, py])), { c: UMBER, a: 0.45, gap: 3, ang: 0.2 });
+  const [tx, ty] = pts[12];
+  for (let f = 0; f < 11; f++) {
+    const a = -PI / 2 + (f / 10 - 0.5) * PI * 1.55 + rr(-.1, .1), L = rr(70, 105) * U, droop = rr(25, 45) * U;
+    const fr = []; for (let k = 0; k <= 10; k++) { const t = k / 10; fr.push([tx + Math.cos(a) * L * t, ty + Math.sin(a) * L * t + droop * t * t]); }
+    line(g, fr, { c: GREEN, w: 1.8, a: 0.85 });
+    for (let k = 2; k < 10; k++) { const [fx, fy] = fr[k], n = Math.cos(a + PI / 2), m = Math.sin(a + PI / 2), ll = (16 - k) * U;
+      line(g, [[fx, fy], [fx + n * ll + Math.cos(a) * 6 * U, fy + m * ll + 8 * U]], { c: k % 2 ? GREEN : OLIVE, w: 1.2, a: 0.7, n: 1 });
+      line(g, [[fx, fy], [fx - n * ll + Math.cos(a) * 6 * U, fy - m * ll + 8 * U]], { c: k % 2 ? OLIVE : GREEN, w: 1.2, a: 0.7, n: 1 }); }
+  }
+}
+function back() {
+  const c = mk(), g = c.getContext('2d'), { yD, base } = geo();
+  const skyTop = yD - (LAND ? 620 : 760) * U;
+  // sky
+  hatch(g, rect(0, skyTop, W, yD - skyTop), { c: SKY, a: 0.42, gap: 4.2, ang: -0.35 });
+  hatch(g, rect(0, skyTop + (yD - skyTop) * 0.4, W, (yD - skyTop) * 0.6), { c: '#e3b27a', a: 0.22, gap: 5, ang: 0.4 }); // warm glow near horizon
+  for (let i = 0; i < (LAND ? 5 : 3); i++) { // clouds
+    const cx = rr(0.08, 0.92) * W, cy = skyTop + rr(0.12, 0.45) * (yD - skyTop), w = rr(90, 170) * U, pts = [];
+    for (let k = 0; k <= 7; k++) { const t = k / 7; pts.push([cx - w / 2 + t * w, cy - Math.sin(t * PI) * rr(14, 30) * U]); }
+    line(g, pts, { c: '#8aa0b4', w: 1.3, a: 0.6 });
+    line(g, [[cx - w / 2, cy], [cx + w / 2, cy + 2 * U]], { c: '#8aa0b4', w: 1.1, a: 0.4 });
+  }
+  // hills (Sierra Morena)
+  const hills = (y0, amp, c, a, seed) => { const pts = [[0, base]]; for (let x = 0; x <= W + 20; x += 40 * U) pts.push([x, y0 - Math.sin(x / (W * 0.18) + seed) * amp - Math.sin(x / (W * 0.07) + seed * 2) * amp * 0.35]); pts.push([W + 20, base]); fill(g, pts, c, { a, gap: 3.8, ang: -0.3, la: a, outline: pts.slice(1, -1) }); };
+  hills(yD - 250 * U, 30 * U, LILAC, 0.32, 1);
+  hills(yD - 175 * U, 22 * U, OLIVE, 0.4, 3);
+  // Mezquita wall
+  const wx0 = LAND ? W * 0.06 : -20 * U, wx1 = LAND ? W * 0.72 : W * 0.7, wTop = yD - 112 * U;
+  fill(g, rect(wx0, wTop, wx1 - wx0, base - wTop), SAND, { a: 0.5, gap: 3.8 });
+  crenels(g, wx0, wx1, wTop);
+  for (let x = wx0 + 40 * U; x < wx1 - 20 * U; x += 92 * U) { // buttresses with shaded side
+    const b = rect(x, wTop - 4 * U, 20 * U, base - wTop + 4 * U); fill(g, b, OCHRE, { a: 0.5, gap: 3.2 }); hatch(g, rect(x + 11 * U, wTop, 9 * U, base - wTop), { c: UMBER, a: 0.45, gap: 2.8 });
+    if (x + 60 * U < wx1) { const dx = x + 56 * U, dy = wTop + 42 * U; fill(g, [[dx - 12 * U, dy + 34 * U], ...arcPts(dx, dy, 12 * U, 140 * D, 400 * D, 14), [dx + 12 * U, dy + 34 * U]], TERRA, { a: 0.4, gap: 2.8, lw: 1.1 }); }
+  }
+  // Cathedral nave rising from the middle
+  const nx = LAND ? W * 0.3 : W * 0.24, nw = (LAND ? 0.17 : 0.34) * W, nTop = wTop - 140 * U;
+  fill(g, rect(nx, nTop, nw, wTop - nTop + 4), SAND, { a: 0.52, gap: 3.6 });
+  hatch(g, rect(nx + nw * 0.62, nTop, nw * 0.38, wTop - nTop), { c: UMBER, a: 0.32, gap: 3 });
+  fill(g, [[nx - 6 * U, nTop], [nx + nw / 2, nTop - 52 * U], [nx + nw + 6 * U, nTop]], TERRA, { a: 0.5, gap: 3 });
+  for (let k = 0; k < 4; k++) { const wx = nx + nw * (0.16 + k * 0.23); fill(g, [[wx - 6 * U, nTop + 70 * U], ...arcPts(wx, nTop + 34 * U, 6 * U, PI, 2 * PI, 8), [wx + 6 * U, nTop + 70 * U]], SEPIA, { a: 0.55, gap: 2.4, line: false }); }
+  const cx2 = nx + nw * 0.5; fill(g, [...arcPts(cx2, nTop - 50 * U, 26 * U, PI, 2 * PI, 16)], OCHRE, { a: 0.5 }); jamur(g, cx2, nTop - 76 * U, 0.8);
+  // bell tower
+  tower(g, LAND ? W * 0.77 : W * 0.8, base);
+  // palms
+  palm(g, LAND ? W * 0.05 : W * 0.08, base, 250, 18);
+  palm(g, LAND ? W * 0.66 : W * 0.6, base, 205, -14);
+  if (LAND) { palm(g, W * 0.93, base, 270, -20); palm(g, W * 0.22, base, 190, 10); }
+  fade(g, skyTop + (yD - skyTop) * 0.25, skyTop - 10 * U, true);
+  tooth(g, 0.35);
+  return c;
+}
+
+/* ---------- FRONT: Puente Romano, river, bank ---------- */
+function front() {
+  const c = mk(), g = c.getContext('2d'), { yW, yD } = geo();
+  const span = 132 * U, pier = 34 * U, crown = yW - 92 * U, spring = yW - 38 * U;
+  // river
+  const bottom = Math.min(H + 10, yW + (LAND ? 0.2 * H : 150 * U));
+  hatch(g, rect(-10, yW, W + 20, bottom - yW), { c: WATER, a: 0.42, gap: 3.6, ang: -0.06 });
+  for (let i = 0; i < 140 * W / 900; i++) { const x = rr(0, W), y = rr(yW + 6 * U, bottom), l = rr(10, 40) * U; line(g, [[x, y], [x + l, y + rr(-1, 1)]], { c: R() < 0.7 ? '#3d6f80' : '#f6efd8', w: 1.2, a: 0.55, n: 1 }); }
+  // bridge
+  const x0 = -pier, arches = [];
+  for (let x = x0; x < W + span; x += span + pier) arches.push(x + pier);
+  fill(g, rect(-20, yD, W + 40, yW - yD + 4 * U), OCHRE, { a: 0.55, gap: 3.4 });
+  line(g, [[-20, yD - 10 * U], [W + 20, yD - 10 * U]], { w: 1.6 });
+  fill(g, rect(-20, yD - 10 * U, W + 40, 10 * U), SAND, { a: 0.5, gap: 3, line: false }); // parapet
+  for (let x = -20; x < W; x += 14 * U) line(g, [[x, yD + rr(14, 40) * U], [x + 12 * U, yD + rr(14, 40) * U]], { c: UMBER, w: 1, a: 0.35, n: 1 }); // stone courses
+  arches.forEach((ax) => {
+    const cx = ax + span / 2, top = crown;
+    // pointed-ish arch: build explicitly
+    const arc = []; for (let i = 0; i <= 24; i++) { const t = i / 24, x = ax + t * span, y = spring - Math.sin(t * PI) * (spring - top); arc.push([x, y]); }
+    const hole = [[ax, yW + 2 * U], ...arc, [ax + span, yW + 2 * U]];
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fill(P2(hole)); g.restore();
+    hatch(g, hole, { c: WATER, a: 0.5, gap: 3.4, ang: -0.06 }); // river seen through the arch
+    hatch(g, hole, { c: '#c9b48a', a: 0.35, gap: 5, ang: -0.02 });
+    const vault = P2(hole), vb = [ax, top, ax + span, top + (spring - top) * 0.62];
+    hatch(g, rect(ax, top, span, (spring - top) * 0.62), { c: SEPIA, a: 0.55, gap: 2.6, ang: -0.7, path: vault, box: vb });
+    hatch(g, hole, { c: SEPIA, a: 0.45, gap: 3.6, ang: 0.5, path: vault, box: [ax, top, ax + span, top + (spring - top) * 0.35] });
+    line(g, arc, { w: 1.6, a: 0.85 });
+    // voussoir ring
+    for (let i = 0; i < 12; i++) { const a = arc[i * 2], b = arc[i * 2 + 2]; line(g, [a, [a[0] + (a[0] - (ax + span / 2)) * 0.12, a[1] - 14 * U]], { w: 1, a: 0.5, n: 1 }); }
+    // cutwater on the pier to the left
+    const px = ax - pier / 2;
+    fill(g, [[px - pier / 2, yW], [px - pier / 2, spring + 6 * U], [px, spring - 20 * U], [px + pier / 2, spring + 6 * U], [px + pier / 2, yW]], SAND, { a: 0.5, gap: 3 });
+    hatch(g, rect(px, spring - 10 * U, pier / 2, yW - spring + 10 * U), { c: UMBER, a: 0.4, gap: 2.8 });
+    // reflection of the arch
+    for (let k = 0; k < 7; k++) { const y = yW + (6 + k * 9) * U, w = span * (0.85 - k * 0.09); line(g, [[cx - w / 2 + rr(-6, 6) * U, y], [cx + w / 2 + rr(-6, 6) * U, y + rr(-1, 1)]], { c: '#2f4a52', w: 2.2, a: 0.42 - k * 0.04, n: 1 }); }
+    for (let k = 0; k < 5; k++) { const y = yW + (8 + k * 10) * U; line(g, [[px - pier * 0.45, y], [px + pier * 0.45, y]], { c: '#a37b3e', w: 2, a: 0.35 - k * 0.05, n: 1 }); }
+  });
+  line(g, [[-20, yW], [W + 20, yW + 1]], { c: SEPIA, w: 1.4, a: 0.6 });
+  // near bank with reeds
+  if (bottom < H) {
+    const bank = [[-10, H + 10], [-10, bottom - 10 * U]]; for (let x = 0; x <= W + 20; x += 30 * U) bank.push([x, bottom - Math.sin(x / (110 * U)) * 10 * U]); bank.push([W + 10, H + 10]);
+    fill(g, bank, OLIVE, { a: 0.48, gap: 3.4, outline: bank.slice(1, -1) });
+    hatch(g, bank, { c: OCHRE, a: 0.3, gap: 5, ang: 0.5 });
+    for (let i = 0; i < 110 * W / 900; i++) { const x = rr(-10, W + 10), y = bottom + rr(-8, 40) * U, h = rr(26, 70) * U, bend = rr(-12, 12) * U; line(g, [[x, y], [x + bend * 0.4, y - h * 0.5], [x + bend, y - h]], { c: R() < 0.5 ? GREEN : OLIVE, w: 1.3, a: 0.75, n: 1 }); }
+  }
+  fade(g, yD - 26 * U, yD - 60 * U, true);
+  tooth(g, 0.35);
+  return c;
+}
+
+/* ---------- compose ---------- */
+const L = { paper: paper(), back: back(), front: front(), top: frieze() };
+const out = document.getElementById('out'); out.width = W; out.height = H;
+const o = out.getContext('2d'); o.drawImage(L.paper, 0, 0);
+o.globalCompositeOperation = 'multiply'; ['back', 'front', 'top'].forEach((k) => o.drawImage(L[k], 0, 0));
+o.globalCompositeOperation = 'source-over';
+const base = mk(), bg2 = base.getContext('2d'); bg2.drawImage(L.paper, 0, 0); bg2.globalCompositeOperation = 'multiply'; bg2.drawImage(L.back, 0, 0);
+window.LAYERS = () => ({
+  base: base.toDataURL('image/jpeg', 0.78),
+  front: L.front.toDataURL('image/webp', 0.72),
+  top: L.top.toDataURL('image/webp', 0.72),
+  flat: out.toDataURL('image/jpeg', 0.85),
+});
+window.READY = true;
+</script></body></html>

@@ -9,170 +9,200 @@
 <meta property="og:title" content="Averroes · Semua Link">
 <meta property="og:description" content="AI membantu, ustadz memastikan. Semua link Averroes di satu tempat.">
 <meta property="og:url" content="https://averroes-dakwah.github.io/links/">
-<meta property="og:image" content="https://averroes-dakwah.github.io/links/og.png">
+<meta property="og:image" content="https://averroes-dakwah.github.io/links/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EEEAE1">
+<meta name="theme-color" content="#e6d5b3">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' rx='200' fill='%23111'/%3E%3Cpath transform='translate(291.6 780) scale(.3182)' fill='%23EEEAE1' d='M30 0 200 -1760H797L964 0H631L606 -284H394L372 0ZM419 -565H579L502 -1460H486Z'/%3E%3Ccircle cx='660.2' cy='741.4' r='38.6' fill='%23E63B2E'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="bg/p-base.jpg" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="bg/l-base.jpg" media="(min-aspect-ratio: 1/1)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEEAE1; --card:#FBF9F4; --ink:#111111; --ink2:#5d5a54; --line:#d9d3c6;
-  --accent:#E63B2E; --mark-bg:#111111; --mark-fg:#EEEAE1; --shadow:0 1px 0 rgba(17,17,17,.06), 0 6px 18px -10px rgba(17,17,17,.25);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121110; --card:#1c1a18; --ink:#EEEAE1; --ink2:#a39d92; --line:#2e2b27;
-    --mark-bg:#EEEAE1; --mark-fg:#111111; --shadow:0 1px 0 rgba(0,0,0,.4), 0 8px 20px -12px rgba(0,0,0,.8);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121110; --card:#1c1a18; --ink:#EEEAE1; --ink2:#a39d92; --line:#2e2b27;
-  --mark-bg:#EEEAE1; --mark-fg:#111111; --shadow:0 1px 0 rgba(0,0,0,.4), 0 8px 20px -12px rgba(0,0,0,.8);
+  --ink:#2b1d12; --ink2:#6b5238; --paper:#f6ecd6; --paper2:#ecdcba; --line:rgba(78,50,32,.32);
+  --accent:#E63B2E; --terra:#b0432c; color-scheme:light;
+  --slab:0 1px 0 #dcc697,0 2px 0 #d3bb88,0 3px 0 #c9af7a,0 4px 0 #bfa36d,0 5px 0 #b39760,0 6px 1px rgba(60,35,15,.35),0 16px 24px -10px rgba(60,35,15,.6);
+  --slab-press:0 1px 0 #d3bb88,0 2px 1px rgba(60,35,15,.35),0 6px 10px -6px rgba(60,35,15,.5);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+html{-webkit-text-size-adjust:100%;background:#e6d5b3;overflow-x:clip}
+body{margin:0;min-height:100vh;color:var(--ink);overflow-x:hidden;
   font:400 15px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:520px;margin:0 auto;padding:44px 16px 40px}
 
-header{text-align:center;margin-bottom:28px}
-.mark{width:96px;height:96px;margin:0 auto 16px;border-radius:24px;background:var(--mark-bg);display:block}
-.mark svg{display:block;width:100%;height:100%}
-.mark .a{fill:var(--mark-fg)} .mark .dot{fill:var(--accent)}
-h1{font:400 40px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.5px;margin:0;text-transform:uppercase}
+/* ---- Córdoba scene: three pencil layers, parallax ---- */
+.scene{position:fixed;inset:-24px;z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate}
+.scene>div{position:absolute;inset:0;background-size:cover;background-position:center bottom;background-repeat:no-repeat;will-change:transform}
+.sc-base{background-image:url(bg/p-base.jpg)}
+.sc-front{background-image:url(bg/p-front.webp);mix-blend-mode:multiply}
+.sc-top{background-image:url(bg/p-top.webp);background-position:center top;mix-blend-mode:multiply}
+@media (min-aspect-ratio:1/1){
+  .sc-base{background-image:url(bg/l-base.jpg)}
+  .sc-front{background-image:url(bg/l-front.webp)}
+  .sc-top{background-image:url(bg/l-top.webp)}
+}
+
+.wrap{max-width:520px;margin:0 auto;padding:118px 16px 0;perspective:1000px}
+@media (min-aspect-ratio:1/1){.wrap{padding-top:150px}}
+
+/* ---- header ---- */
+header{text-align:center;margin-bottom:22px;position:relative;isolation:isolate}
+header::before{content:"";position:absolute;left:50%;top:58%;width:min(560px,100vw);height:125%;transform:translate(-50%,-50%);z-index:-1;
+  background:radial-gradient(closest-side,rgba(246,236,214,.95),rgba(246,236,214,.82) 55%,rgba(246,236,214,0))}
+.mark{width:100px;height:100px;margin:0 auto 22px;border-radius:26px;background:#111;display:block;position:relative;
+  box-shadow:0 1px 0 #2a2a2a,0 2px 0 #262626,0 3px 0 #222,0 4px 0 #1d1d1d,0 5px 0 #191919,0 6px 0 #151515,0 7px 0 #111,0 8px 2px rgba(0,0,0,.4),0 22px 28px -10px rgba(50,25,5,.65),
+    inset 0 2px 0 rgba(255,255,255,.14);
+  transform:rotateX(14deg) rotateY(-12deg);transform-style:preserve-3d;animation:float 7s ease-in-out infinite}
+.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%)}
+.mark svg{display:block;width:100%;height:100%;filter:drop-shadow(2px 3px 0 #000) drop-shadow(1px 1px 0 #000)}
+@keyframes float{0%,100%{transform:rotateX(14deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(6deg) rotateY(12deg) translateY(-6px)}}
+h1{font:400 46px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;margin:0;text-transform:uppercase;color:var(--ink);
+  text-shadow:1px 1px 0 #c1543a,2px 2px 0 #a8402a,3px 3px 0 #8c3421,5px 6px 8px rgba(60,30,10,.35)}
 h1 .dot{color:var(--accent)}
-.tag{margin:10px 0 0;color:var(--ink2);font-size:15px}
+.tag{margin:14px 0 0;color:var(--ink2);font-size:15px}
 .tag b{color:var(--ink);font-weight:600}
-.socials{display:flex;justify-content:center;gap:10px;margin-top:18px}
-.socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);
-  border:1.5px solid var(--line);transition:border-color .15s,transform .15s}
-.socials a:hover{border-color:var(--ink);transform:translateY(-2px)}
-.socials svg{width:20px;height:20px}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.coin{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
+  background:radial-gradient(circle at 35% 28%,#fffaf0,#efe1c3 62%,#e2cfa6);box-shadow:var(--slab);
+  transition:transform .18s,box-shadow .18s}
+.coin svg{width:21px;height:21px;fill:currentColor;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.coin:hover{transform:translateY(-3px)}
+.coin:active{transform:translateY(4px);box-shadow:var(--slab-press)}
+.s-whatsapp{color:#1faa52}.s-instagram{color:#d6249f}.s-youtube{color:#FF0000}.s-tiktok{color:#111}.s-threads{color:#111}
 
-h2{font:400 13px/1 Anton,Impact,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink2);
-  margin:26px 4px 10px;display:flex;align-items:center;gap:10px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---- section labels: masking tape ---- */
+h2{margin:28px 2px 12px;display:flex;align-items:center;gap:12px}
+h2 span{font:400 13px/1 Anton,Impact,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:var(--ink);
+  background:rgba(236,214,160,.92);padding:7px 12px 6px;transform:rotate(-2deg);
+  box-shadow:0 1px 2px rgba(60,35,15,.3),inset 0 0 0 1px rgba(255,255,255,.25);
+  -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px));}
+h2::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(78,50,32,.45) 0 9px,transparent 9px 13px);border-radius:2px}
 
-.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.link{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:72px;border-radius:16px;
-  background:var(--card);border:1.5px solid var(--line);color:inherit;text-decoration:none;box-shadow:var(--shadow);
-  transition:transform .15s,border-color .15s}
-.link:hover{transform:translateY(-2px);border-color:var(--ink)}
-.link:focus-visible,.socials a:focus-visible,.share:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--mark-bg);color:var(--mark-fg)}
-.ico svg{width:22px;height:22px}
-.ico.red{background:var(--accent);color:#fff}
-.link.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
-.link.wa:hover{border-color:var(--ink)}
-.link.wa .ico{background:rgba(255,255,255,.16);color:#fff}
-.link.wa .txt span,.link.wa .go{color:rgba(255,255,255,.82)}
-.txt{flex:1;min-width:0}
+/* ---- 3D paper cards ---- */
+.links{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.link{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:76px;border-radius:16px;
+  color:inherit;text-decoration:none;border:1px solid var(--line);
+  background:linear-gradient(180deg,#faf2e1,#efe1c2);box-shadow:var(--slab);
+  outline:1px solid rgba(78,50,32,.16);outline-offset:-6px;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease}
+.link::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.5;mix-blend-mode:multiply;pointer-events:none}
+.link:hover{--ty:-3px}
+.link:active{--ty:4px;box-shadow:var(--slab-press)}
+.link:focus-visible,.coin:focus-visible,.share:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.txt{flex:1;min-width:0;transform:translateZ(14px)}
 .txt strong{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
 .txt span{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
-.go{flex:none;color:var(--ink2);width:18px;height:18px}
-.txt .badge,.badge{display:inline-block;margin-top:0;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;
-  color:#fff;background:var(--accent);border-radius:99px;padding:4px 7px 3px;margin-left:6px;vertical-align:2px}
+.go{flex:none;color:var(--ink2);width:18px;height:18px;transform:translateZ(20px)}
+.txt .badge{display:inline-block;margin:0 0 0 6px;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;
+  color:#fff;background:var(--accent);border-radius:99px;padding:4px 7px 3px;vertical-align:2px;box-shadow:0 2px 0 #9e2219}
+.link.wa{background:linear-gradient(180deg,#2c8f5c,#1f7a4d);border-color:#16613b;color:#fff;outline-color:rgba(255,255,255,.18);
+  box-shadow:0 1px 0 #1b6e44,0 2px 0 #18653e,0 3px 0 #155c38,0 4px 0 #125332,0 5px 0 #0f4a2c,0 6px 1px rgba(10,40,20,.4),0 16px 24px -10px rgba(10,50,25,.6)}
+.link.wa .txt span,.link.wa .go{color:rgba(255,255,255,.85)}
 
-footer{margin-top:34px;text-align:center;color:var(--ink2);font-size:13px}
-.share{font:inherit;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:99px;
-  padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s}
-.share:hover{border-color:var(--ink)}
-.share svg{width:16px;height:16px}
-footer p{margin:14px 0 0}
-/* brand tiles: official logos (Simple Icons, CC0) in official colours */
-.ico svg{fill:currentColor}
-.ico.wa{background:#25D366;color:#fff}
-.ico.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);color:#fff}
-.ico.yt{background:#fff;color:#FF0000;box-shadow:inset 0 0 0 1px rgba(17,17,17,.1)}
-.ico.yt svg{width:28px;height:28px}
-.ico.tt,.ico.th{background:#000;color:#fff}
-.ico.av{background:#111}
+/* ---- 3D app-icon tiles with the official logos ---- */
+.ico{flex:none;position:relative;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  transform:translateZ(26px);--edge:rgba(0,0,0,.45);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 1px 0 var(--edge),0 2px 0 var(--edge),0 3px 0 var(--edge),0 7px 10px -3px rgba(40,20,5,.55)}
+.ico::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 44%,rgba(0,0,0,.1))}
+.ico svg{width:25px;height:25px;fill:currentColor;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.3))}
+.ico.wa{background:#25D366;--edge:#128C4B}
+.ico.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);--edge:#7a2a86}
+.ico.yt{background:#fff;color:#FF0000;--edge:#cdbf9f}
+.ico.yt svg{width:30px;height:30px;filter:drop-shadow(0 1.5px 0 rgba(120,0,0,.35))}
+.ico.tt,.ico.th{background:#111;--edge:#000}
+.ico.av{background:#111;--edge:#000}
+.ico.bc{background:#d9845a;--edge:#9c5232}
 .ico.av svg,.ico.bc svg{width:100%;height:100%}
-.ico.bc{background:#d9845a}
-.ico.tt,.ico.th,.ico.av{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.link.wa .ico.wa{background:#25D366}
-.socials svg{fill:currentColor}
-.socials a.s-whatsapp:hover{color:#25D366;border-color:#25D366}
-.socials a.s-instagram:hover{color:#d6249f;border-color:#d6249f}
-.socials a.s-youtube:hover{color:#FF0000;border-color:#FF0000}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ---- footer ---- */
+footer{margin-top:34px;padding-bottom:40vh;text-align:center;color:var(--ink2);font-size:13px}
+@media (min-aspect-ratio:1/1){footer{padding-bottom:30vh}}
+.share{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#faf2e1,#efe1c2);box-shadow:var(--slab);
+  transition:transform .18s,box-shadow .18s}
+.share:hover{transform:translateY(-3px)}
+.share:active{transform:translateY(4px);box-shadow:var(--slab-press)}
+.share svg{width:16px;height:16px}
+.credit{display:inline-block;margin:16px 0 0;padding:6px 12px;border-radius:99px;background:rgba(246,236,214,.85);font-size:12.5px}
+footer p{margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-threads" viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></symbol></svg>
+<div class="scene" aria-hidden="true"><div class="sc-base"></div><div class="sc-front"></div><div class="sc-top"></div></div>
 <main class="wrap">
   <header>
-    <span class="mark" aria-hidden="true">
-      <svg viewBox="0 0 1000 1000"><path class="a" transform="translate(291.6 780) scale(.3182)" d="M30 0 200 -1760H797L964 0H631L606 -284H394L372 0ZM419 -565H579L502 -1460H486Z"/><circle class="dot" cx="660.2" cy="741.4" r="38.6"/></svg>
-    </span>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 1000 1000"><path transform="translate(291.6 780) scale(.3182)" fill="#EEEAE1" d="M30 0 200 -1760H797L964 0H631L606 -284H394L372 0ZM419 -565H579L502 -1460H486Z"/><circle cx="660.2" cy="741.4" r="38.6" fill="#E63B2E"/></svg></span>
     <h1>Averroes<span class="dot">.</span></h1>
     <p class="tag"><b>AI membantu, ustadz memastikan.</b><br>Belajar dan ngulik AI dengan adab dan ilmu.</p>
     <nav class="socials" aria-label="Media sosial">
-      <a class="s-whatsapp" href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY" target="_blank" rel="noopener" aria-label="Grup WhatsApp Averroes"><svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></a>
-      <a class="s-instagram" href="https://www.instagram.com/averroes.dakwah/" target="_blank" rel="noopener" aria-label="Instagram @averroes.dakwah"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg></a>
-      <a class="s-youtube" href="https://www.youtube.com/@averroes.official" target="_blank" rel="noopener" aria-label="YouTube @averroes.official"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg></a>
-      <a class="s-tiktok" href="https://www.tiktok.com/@averroes.dakwah" target="_blank" rel="noopener" aria-label="TikTok @averroes.dakwah"><svg viewBox="0 0 24 24"><use href="#i-tiktok"/></svg></a>
-      <a class="s-threads" href="https://www.threads.com/@averroes.dakwah" target="_blank" rel="noopener" aria-label="Threads @averroes.dakwah"><svg viewBox="0 0 24 24"><use href="#i-threads"/></svg></a>
+      <a class="coin s-whatsapp" href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY" target="_blank" rel="noopener" aria-label="Grup WhatsApp Averroes"><svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></a>
+      <a class="coin s-instagram" href="https://www.instagram.com/averroes.dakwah/" target="_blank" rel="noopener" aria-label="Instagram @averroes.dakwah"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg></a>
+      <a class="coin s-youtube" href="https://www.youtube.com/@averroes.official" target="_blank" rel="noopener" aria-label="YouTube @averroes.official"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg></a>
+      <a class="coin s-tiktok" href="https://www.tiktok.com/@averroes.dakwah" target="_blank" rel="noopener" aria-label="TikTok @averroes.dakwah"><svg viewBox="0 0 24 24"><use href="#i-tiktok"/></svg></a>
+      <a class="coin s-threads" href="https://www.threads.com/@averroes.dakwah" target="_blank" rel="noopener" aria-label="Threads @averroes.dakwah"><svg viewBox="0 0 24 24"><use href="#i-threads"/></svg></a>
     </nav>
   </header>
 
-  <h2>Gabung komunitas</h2>
+  <h2><span>Gabung komunitas</span></h2>
   <ul class="links">
     <li><a class="link wa" href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY" target="_blank" rel="noopener">
       <span class="ico wa"><svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></span>
       <span class="txt"><strong>Grup WhatsApp Averroes</strong><span>Info kajian, link Zoom, dan tanya jawab</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
   </ul>
 
-  <h2>Ikuti kami</h2>
+  <h2><span>Ikuti kami</span></h2>
   <ul class="links">
     <li><a class="link" href="https://www.instagram.com/averroes.dakwah/" target="_blank" rel="noopener">
       <span class="ico ig"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg></span>
       <span class="txt"><strong>Instagram</strong><span>@averroes.dakwah</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
     <li><a class="link" href="https://www.youtube.com/@averroes.official" target="_blank" rel="noopener">
       <span class="ico yt"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg></span>
       <span class="txt"><strong>YouTube</strong><span>@averroes.official · subscribe</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
     <li><a class="link" href="https://www.tiktok.com/@averroes.dakwah" target="_blank" rel="noopener">
       <span class="ico tt"><svg viewBox="0 0 24 24"><use href="#i-tiktok" x="-.7" y="-.5" fill="#25F4EE"/><use href="#i-tiktok" x=".7" y=".5" fill="#FE2C55"/><use href="#i-tiktok" fill="#fff"/></svg></span>
       <span class="txt"><strong>TikTok</strong><span>@averroes.dakwah</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
     <li><a class="link" href="https://www.threads.com/@averroes.dakwah" target="_blank" rel="noopener">
       <span class="ico th"><svg viewBox="0 0 24 24"><use href="#i-threads"/></svg></span>
       <span class="txt"><strong>Threads</strong><span>@averroes.dakwah · ngobrol santai</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
   </ul>
 
-  <h2>Tonton</h2>
+  <h2><span>Tonton</span></h2>
   <ul class="links">
     <li><a class="link" href="https://youtu.be/BGe7XM9vu5A" target="_blank" rel="noopener">
       <span class="ico yt"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg></span>
       <span class="txt"><strong>Halal Gak Sih Pakai AI?</strong><span>Ngulik AI Agent · video lengkap 65 menit</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
     <li><a class="link" href="https://averroes-dakwah.github.io/averroes-tube/" target="_blank" rel="noopener">
       <span class="ico av"><svg viewBox="0 0 1000 1000"><path transform="translate(291.6 780) scale(.3182)" fill="#EEEAE1" d="M30 0 200 -1760H797L964 0H631L606 -284H394L372 0ZM419 -565H579L502 -1460H486Z"/><circle cx="660.2" cy="741.4" r="38.6" fill="#E63B2E"/></svg></span>
       <span class="txt"><strong>Averroes Tube</strong><span>30 klip pendek 1–2 menit, pilih per pemateri</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
   </ul>
 
-  <h2>Belajar</h2>
+  <h2><span>Belajar</span></h2>
   <ul class="links">
     <li><a class="link" href="https://averroes-dakwah.github.io/" target="_blank" rel="noopener">
       <span class="ico bc"><svg viewBox="0 0 64 64"><text x="32" y="45" font-family="Georgia,serif" font-size="38" font-weight="700" text-anchor="middle" fill="#2a1d14">A</text></svg></span>
       <span class="txt"><strong>Belajar Claude <span class="badge">Gratis</span></strong><span>39 video belajar AI dari nol, 3 musim</span></span>
-      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>
   </ul>
 
@@ -181,24 +211,50 @@ footer p{margin:14px 0 0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
       <span id="share-label">Bagikan halaman ini</span>
     </button>
+    <p class="credit">Latar: Cordoba, kota Ibnu Rusyd</p>
     <p>© <span id="yr">2026</span> Averroes</p>
   </footer>
 </main>
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-document.getElementById('share').addEventListener('click', async () => {
-  const url = location.href.split('#')[0];
-  const label = document.getElementById('share-label');
-  try {
-    if (navigator.share) { await navigator.share({ title: 'Averroes · Semua Link', url }); return; }
-    await navigator.clipboard.writeText(url);
-    label.textContent = 'Link tersalin ✓';
-  } catch (e) {
-    if (e && e.name === 'AbortError') return;
-    label.textContent = url;
-  }
-  setTimeout(() => { label.textContent = 'Bagikan halaman ini'; }, 2200);
-});
+(() => {
+  const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+  const share = document.getElementById('share'), label = document.getElementById('share-label');
+  share.addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Averroes · Semua Link', url }); return; }
+      await navigator.clipboard.writeText(url); label.textContent = 'Link tersalin ✓';
+    } catch (e) { if (e && e.name === 'AbortError') return; label.textContent = url; }
+    setTimeout(() => { label.textContent = 'Bagikan halaman ini'; }, 2200);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* parallax: the arcade drifts up with the page, the bridge rises in front of the skyline */
+  const top = document.querySelector('.sc-top'), front = document.querySelector('.sc-front'), base = document.querySelector('.sc-base');
+  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  const draw = () => {
+    raf = 0; tx += (mx - tx) * 0.12; ty += (my - ty) * 0.12;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), s = scrollY, p = Math.min(1, s / max);
+    top.style.transform = `translate3d(${tx * 10}px, ${-s * 0.35 + ty * 6}px, 0)`;
+    front.style.transform = `translate3d(${tx * 16}px, ${(1 - p) * 46 + ty * 8}px, 0)`;
+    base.style.transform = `translate3d(${tx * 5}px, ${(1 - p) * 14 + ty * 3}px, 0)`;
+    if (Math.abs(mx - tx) > 0.002 || Math.abs(my - ty) > 0.002) raf = requestAnimationFrame(draw);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
+  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; kick(); }, { passive: true });
+  addEventListener('deviceorientation', (e) => { if (e.gamma == null) return; mx = Math.max(-1, Math.min(1, e.gamma / 30)) * 0.5; my = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * 0.5; kick(); });
+  kick();
+
+  /* cards tilt toward the pointer */
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.link').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
+    });
+    el.addEventListener('pointerleave', () => { el.style.removeProperty('--ry'); el.style.removeProperty('--rx'); });
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,2 +1,8 @@
 tools/preview-*.png
 tools/crop-*.png
+bg/*-paper.jpg
+bg/*-back.webp
+tools/shot-*.png
+tools/bg/flat-*.jpg
+tools/bg/crop-*.png
+og.png
