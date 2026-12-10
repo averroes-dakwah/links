@@ -8,8 +8,14 @@ dial ENERGY 1 / RHYTHM 1 / MOTION 1.
 
 Run from G:\\averroes-links:  python -I tools/build.py
 Hero art: node tools/bg/render.mjs p,l  then python -I tools/hero.py
+
+Self-updating rows: the page lives on the same origin as Belajar Claude (/data.js) and Averroes Tube
+(/averroes-tube/data.js), so its script reads both at load time and rewrites the counts and the
+"Baru: <newest season>" row. A new video or season on those sites shows here without a rebuild.
+The numbers baked into the HTML below are only the fallback, read from the local copies at build time.
+Only a brand-new link (new site, channel, product) needs an edit here.
 """
-import pathlib, re
+import json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 icons = root / "tools" / "icons"
@@ -22,6 +28,22 @@ TH = "https://www.threads.com/@averroes.dakwah"
 VIDEO = "https://youtu.be/BGe7XM9vu5A"
 TUBE = "https://averroes-dakwah.github.io/averroes-tube/"
 BELAJAR = "https://averroes-dakwah.github.io/"
+
+
+def load(path):
+    """Array inside a data.js file (`const SEASONS = [...]` / `window.CLIPS=[...]`)."""
+    s = pathlib.Path(path).read_text(encoding="utf-8")
+    return json.loads(s[s.index("["):s.rindex("]") + 1])
+
+
+SEASONS = load(r"G:\averroes-belajar-claude\data.js")
+CLIPS = load(r"G:\averroes-tube\data.js")
+# The same wording is produced by the page script (JS below), keep the two in step.
+BELAJAR_META = f"{sum(len(s['eps']) for s in SEASONS)} video belajar AI dari nol, gratis"
+NEW_TITLE = f"Baru: {SEASONS[-1]['name']}"
+NEW_META = f"Musim {len(SEASONS)}, {len(SEASONS[-1]['eps'])} video"
+NEW_HREF = f"{BELAJAR}#musim-{len(SEASONS)}"
+TUBE_META = f"{sum(1 for c in CLIPS if not c.get('arsip'))} klip pendek, bisa dipilih per pemateri"
 
 
 def d(name):
@@ -44,8 +66,9 @@ def ico(k):
     return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{k}"/></svg>'
 
 
-def row(href, icon, title, meta):
-    return (f'      <li><a class="row" href="{href}" target="_blank" rel="noopener">{ico(icon)}'
+def row(href, icon, title, meta, rid=None):
+    i = f' id="{rid}"' if rid else ""
+    return (f'      <li><a class="row"{i} href="{href}" target="_blank" rel="noopener">{ico(icon)}'
             f'<span class="txt"><span class="t">{title}</span><span class="m">{meta}</span></span>{CHEVRON}</a></li>')
 
 
@@ -136,8 +159,20 @@ JS = """
     } catch (e) { if (e && e.name === 'AbortError') return; btn.textContent = 'Gagal menyalin, salin dari address bar'; }
     setTimeout(() => { btn.textContent = label; }, 2400);
   });
+
+  // Live counts from the sibling sites on this origin; the baked-in text stays if a fetch fails.
+  const live = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw r.status;
+    const s = await r.text(); return JSON.parse(s.slice(s.indexOf('['), s.lastIndexOf(']') + 1)); };
+  const put = (id, t, m, href) => { const a = document.getElementById(id); if (!a) return;
+    if (t) a.querySelector('.t').textContent = t; if (m) a.querySelector('.m').textContent = m; if (href) a.href = href; };
+  live('/data.js').then((S) => {
+    const n = S.length, last = S[n - 1];
+    put('r-belajar', null, `${S.reduce((k, s) => k + s.eps.length, 0)} video belajar AI dari nol, gratis`);
+    put('r-baru', `Baru: ${last.name}`, `Musim ${n}, ${last.eps.length} video`, `${BELAJAR}#musim-${n}`);
+  }).catch(() => {});
+  live('/averroes-tube/data.js').then((C) => put('r-tube', null, `${C.filter((c) => !c.arsip).length} klip pendek, bisa dipilih per pemateri`)).catch(() => {});
 })();
-"""
+""".replace("${BELAJAR}", BELAJAR)
 
 html = f"""<!doctype html>
 <html lang="id">
@@ -187,17 +222,18 @@ html = f"""<!doctype html>
 {section("s-ikuti", "Ikuti", [
     row(IG, "instagram", "Instagram", "@averroes.dakwah"),
     row(YT, "youtube", "YouTube", "@averroes.official"),
-    row(TT, "tiktok", "TikTok", "@averroes.dakwah, 37 klip"),
+    row(TT, "tiktok", "TikTok", "@averroes.dakwah"),
     row(TH, "threads", "Threads", "@averroes.dakwah"),
 ])}
 
 {section("s-tonton", "Tonton", [
     row(VIDEO, "youtube", "Halal gak sih pakai AI?", "Ngulik AI Agent, video lengkap 65 menit"),
-    row(TUBE, "averroes", "Averroes Tube", "37 klip pendek, bisa dipilih per pemateri"),
+    row(TUBE, "averroes", "Averroes Tube", TUBE_META, "r-tube"),
 ])}
 
 {section("s-belajar", "Belajar", [
-    row(BELAJAR, "book", "Belajar Claude", "39 video belajar AI dari nol, gratis"),
+    row(NEW_HREF, "book", NEW_TITLE, NEW_META, "r-baru"),
+    row(BELAJAR, "book", "Belajar Claude", BELAJAR_META, "r-belajar"),
 ])}
 
   <footer>

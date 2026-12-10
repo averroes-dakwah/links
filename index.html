@@ -113,7 +113,7 @@ footer{margin-top:40px;display:flex;align-items:center;justify-content:space-bet
       <ul class="list">
       <li><a class="row" href="https://www.instagram.com/averroes.dakwah/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg><span class="txt"><span class="t">Instagram</span><span class="m">@averroes.dakwah</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       <li><a class="row" href="https://www.youtube.com/@averroes.official" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg><span class="txt"><span class="t">YouTube</span><span class="m">@averroes.official</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-      <li><a class="row" href="https://www.tiktok.com/@averroes.dakwah" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tiktok"/></svg><span class="txt"><span class="t">TikTok</span><span class="m">@averroes.dakwah, 37 klip</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      <li><a class="row" href="https://www.tiktok.com/@averroes.dakwah" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tiktok"/></svg><span class="txt"><span class="t">TikTok</span><span class="m">@averroes.dakwah</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       <li><a class="row" href="https://www.threads.com/@averroes.dakwah" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-threads"/></svg><span class="txt"><span class="t">Threads</span><span class="m">@averroes.dakwah</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       </ul>
     </section>
@@ -122,14 +122,15 @@ footer{margin-top:40px;display:flex;align-items:center;justify-content:space-bet
       <h2 id="s-tonton">Tonton</h2>
       <ul class="list">
       <li><a class="row" href="https://youtu.be/BGe7XM9vu5A" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg><span class="txt"><span class="t">Halal gak sih pakai AI?</span><span class="m">Ngulik AI Agent, video lengkap 65 menit</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-      <li><a class="row" href="https://averroes-dakwah.github.io/averroes-tube/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-averroes"/></svg><span class="txt"><span class="t">Averroes Tube</span><span class="m">37 klip pendek, bisa dipilih per pemateri</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      <li><a class="row" id="r-tube" href="https://averroes-dakwah.github.io/averroes-tube/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-averroes"/></svg><span class="txt"><span class="t">Averroes Tube</span><span class="m">82 klip pendek, bisa dipilih per pemateri</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       </ul>
     </section>
 
     <section aria-labelledby="s-belajar">
       <h2 id="s-belajar">Belajar</h2>
       <ul class="list">
-      <li><a class="row" href="https://averroes-dakwah.github.io/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span class="txt"><span class="t">Belajar Claude</span><span class="m">39 video belajar AI dari nol, gratis</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      <li><a class="row" id="r-baru" href="https://averroes-dakwah.github.io/#musim-4" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span class="txt"><span class="t">Baru: Kelas AI Agent</span><span class="m">Musim 4, 6 video</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      <li><a class="row" id="r-belajar" href="https://averroes-dakwah.github.io/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span class="txt"><span class="t">Belajar Claude</span><span class="m">45 video belajar AI dari nol, gratis</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       </ul>
     </section>
 
@@ -150,6 +151,18 @@ footer{margin-top:40px;display:flex;align-items:center;justify-content:space-bet
     } catch (e) { if (e && e.name === 'AbortError') return; btn.textContent = 'Gagal menyalin, salin dari address bar'; }
     setTimeout(() => { btn.textContent = label; }, 2400);
   });
+
+  // Live counts from the sibling sites on this origin; the baked-in text stays if a fetch fails.
+  const live = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw r.status;
+    const s = await r.text(); return JSON.parse(s.slice(s.indexOf('['), s.lastIndexOf(']') + 1)); };
+  const put = (id, t, m, href) => { const a = document.getElementById(id); if (!a) return;
+    if (t) a.querySelector('.t').textContent = t; if (m) a.querySelector('.m').textContent = m; if (href) a.href = href; };
+  live('/data.js').then((S) => {
+    const n = S.length, last = S[n - 1];
+    put('r-belajar', null, `${S.reduce((k, s) => k + s.eps.length, 0)} video belajar AI dari nol, gratis`);
+    put('r-baru', `Baru: ${last.name}`, `Musim ${n}, ${last.eps.length} video`, `https://averroes-dakwah.github.io/#musim-${n}`);
+  }).catch(() => {});
+  live('/averroes-tube/data.js').then((C) => put('r-tube', null, `${C.filter((c) => !c.arsip).length} klip pendek, bisa dipilih per pemateri`)).catch(() => {});
 })();
 </script>
 </body>
