@@ -26,6 +26,7 @@ YT = "https://www.youtube.com/@averroes.official"
 TT = "https://www.tiktok.com/@averroes.dakwah"
 TH = "https://www.threads.com/@averroes.dakwah"
 VIDEO = "https://youtu.be/BGe7XM9vu5A"
+PODCAST = "https://youtu.be/Ujvto5epbZc"
 TUBE = "https://averroes-dakwah.github.io/averroes-tube/"
 BELAJAR = "https://averroes-dakwah.github.io/"
 
@@ -180,7 +181,7 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Averroes · Semua link</title>
-<meta name="description" content="Semua link Averroes di satu tempat: grup WhatsApp, Instagram, YouTube, TikTok, Threads, video Ngulik AI Agent, Averroes Tube, dan Belajar Claude.">
+<meta name="description" content="Semua link Averroes di satu tempat: grup WhatsApp, Instagram, YouTube, TikTok, Threads, podcast dan video Ngulik AI Agent, Averroes Tube, dan Belajar Claude.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Averroes · Semua link">
 <meta property="og:description" content="AI membantu, ustadz memastikan. Grup WhatsApp, sosial media, video Ngulik AI Agent, dan kelas Belajar Claude.">
@@ -227,6 +228,7 @@ html = f"""<!doctype html>
 ])}
 
 {section("s-tonton", "Tonton", [
+    row(PODCAST, "youtube", "Ustadz, bos kopi & kreator ngobrolin AI", "Podcast Averroes, video lengkap 86 menit"),
     row(VIDEO, "youtube", "Halal gak sih pakai AI?", "Ngulik AI Agent, video lengkap 65 menit"),
     row(TUBE, "averroes", "Averroes Tube", TUBE_META, "r-tube"),
 ])}
