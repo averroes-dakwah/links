@@ -29,6 +29,7 @@ VIDEO = "https://youtu.be/BGe7XM9vu5A"
 PODCAST = "https://youtu.be/Ujvto5epbZc"
 TUBE = "https://averroes-dakwah.github.io/averroes-tube/"
 BELAJAR = "https://averroes-dakwah.github.io/"
+MODUL = "modul/"
 
 
 def load(path):
@@ -236,6 +237,7 @@ html = f"""<!doctype html>
 {section("s-belajar", "Belajar", [
     row(NEW_HREF, "book", NEW_TITLE, NEW_META, "r-baru"),
     row(BELAJAR, "book", "Belajar Claude", BELAJAR_META, "r-belajar"),
+    row(MODUL, "book", "Modul Kelas AI Agent", "6 pertemuan, baca langsung atau unduh PDF"),
 ])}
 
   <footer>
