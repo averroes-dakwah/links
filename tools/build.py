@@ -27,6 +27,7 @@ TT = "https://www.tiktok.com/@averroes.dakwah"
 TH = "https://www.threads.com/@averroes.dakwah"
 VIDEO = "https://youtu.be/BGe7XM9vu5A"
 PODCAST = "https://youtu.be/Ujvto5epbZc"
+PODCAST3 = "https://youtu.be/UWg3js9cfms"
 TUBE = "https://averroes-dakwah.github.io/averroes-tube/"
 BELAJAR = "https://averroes-dakwah.github.io/"
 MODUL = "modul/"
@@ -229,6 +230,7 @@ html = f"""<!doctype html>
 ])}
 
 {section("s-tonton", "Tonton", [
+    row(PODCAST3, "youtube", "Umur 50 bisa pakai AI agent, kamu kapan?", "Podcast Averroes Eps 03, video lengkap 99 menit"),
     row(PODCAST, "youtube", "Ustadz, bos kopi & kreator ngobrolin AI", "Podcast Averroes, video lengkap 86 menit"),
     row(VIDEO, "youtube", "Halal gak sih pakai AI?", "Ngulik AI Agent, video lengkap 65 menit"),
     row(TUBE, "averroes", "Averroes Tube", TUBE_META, "r-tube"),
