@@ -9,7 +9,7 @@ dial ENERGY 1 / RHYTHM 1 / MOTION 1.
 Run from G:\\averroes-links:  python -I tools/build.py
 Hero art: node tools/bg/render.mjs p,l  then python -I tools/hero.py
 
-Self-updating rows: the page lives on the same origin as Belajar Claude (/data.js) and Averroes Tube
+Self-updating rows: the page lives on the same origin as Belajar Claude (/belajar-claude/data.js) and Averroes Tube
 (/averroes-tube/data.js), so its script reads both at load time and rewrites the counts and the
 "Baru: <newest season>" row. A new video or season on those sites shows here without a rebuild.
 The numbers baked into the HTML below are only the fallback, read from the local copies at build time.
@@ -29,7 +29,7 @@ VIDEO = "https://youtu.be/BGe7XM9vu5A"
 PODCAST = "https://youtu.be/Ujvto5epbZc"
 PODCAST3 = "https://youtu.be/UWg3js9cfms"
 TUBE = "https://averroes.my.id/averroes-tube/"
-BELAJAR = "https://averroes.my.id/"
+BELAJAR = "https://averroes.my.id/belajar-claude/"
 MODUL = "modul/"
 
 
@@ -39,8 +39,8 @@ def load(path):
     return json.loads(s[s.index("["):s.rindex("]") + 1])
 
 
-SEASONS = load(r"G:\averroes-belajar-claude\data.js")
-CLIPS = load(r"G:\averroes-tube\data.js")
+SEASONS = load(r"G:\averroes\averroes-belajar-claude\belajar-claude\data.js")
+CLIPS = load(r"G:\averroes\averroes-tube\data.js")
 # The same wording is produced by the page script (JS below), keep the two in step.
 BELAJAR_META = f"{sum(len(s['eps']) for s in SEASONS)} video belajar AI dari nol, gratis"
 NEW_TITLE = f"Baru: {SEASONS[-1]['name']}"
@@ -168,7 +168,7 @@ JS = """
     const s = await r.text(); return JSON.parse(s.slice(s.indexOf('['), s.lastIndexOf(']') + 1)); };
   const put = (id, t, m, href) => { const a = document.getElementById(id); if (!a) return;
     if (t) a.querySelector('.t').textContent = t; if (m) a.querySelector('.m').textContent = m; if (href) a.href = href; };
-  live('/data.js').then((S) => {
+  live('/belajar-claude/data.js').then((S) => {
     const n = S.length, last = S[n - 1];
     put('r-belajar', null, `${S.reduce((k, s) => k + s.eps.length, 0)} video belajar AI dari nol, gratis`);
     put('r-baru', `Baru: ${last.name}`, `Musim ${n}, ${last.eps.length} video`, `${BELAJAR}#musim-${n}`);
