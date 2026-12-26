@@ -28,8 +28,8 @@ TH = "https://www.threads.com/@averroes.dakwah"
 VIDEO = "https://youtu.be/BGe7XM9vu5A"
 PODCAST = "https://youtu.be/Ujvto5epbZc"
 PODCAST3 = "https://youtu.be/UWg3js9cfms"
-TUBE = "https://averroes.my.id/averroes-tube/"
-BELAJAR = "https://averroes.my.id/belajar-claude/"
+TUBE = "https://averroes.id/averroes-tube/"
+BELAJAR = "https://averroes.id/belajar-claude/"
 MODUL = "modul/"
 
 
@@ -187,8 +187,8 @@ html = f"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Averroes · Semua link">
 <meta property="og:description" content="AI membantu, ustadz memastikan. Grup WhatsApp, sosial media, video Ngulik AI Agent, dan kelas Belajar Claude.">
-<meta property="og:url" content="https://averroes.my.id/links/">
-<meta property="og:image" content="https://averroes.my.id/links/og.jpg">
+<meta property="og:url" content="https://averroes.id/links/">
+<meta property="og:image" content="https://averroes.id/links/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
